@@ -1,0 +1,15 @@
+:root { color-scheme: dark; }
+    * { scrollbar-width: thin; scrollbar-color: #3a3d48 transparent; }
+    body { background:#0b0d12; }
+    .glass { background:rgba(20,22,29,.88); backdrop-filter:blur(16px); }
+    .message-content { overflow-wrap:anywhere; white-space:pre-wrap; }
+    .message-content code { background:#252833; padding:2px 5px; border-radius:5px; }
+    .message-content pre { overflow-x:auto; background:#151821; border:1px solid #292d38; padding:14px; border-radius:12px; margin:10px 0; }
+    .message-content pre code { background:transparent; padding:0; }
+    .typing span { animation: blink 1.2s infinite; }
+    .typing span:nth-child(2) { animation-delay:.2s; }
+    .typing span:nth-child(3) { animation-delay:.4s; }
+    @keyframes blink { 0%,80%,100%{opacity:.2} 40%{opacity:1} }
+    textarea { field-sizing:content; }
+    .sidebar-transition { transition:transform .25s ease; }
+    button:disabled { opacity:.45; cursor:not-allowed; }
