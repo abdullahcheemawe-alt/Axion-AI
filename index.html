@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b0d12">
+  <title>Axion AI</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="text-slate-100 min-h-screen">
+  <div class="flex h-[100dvh] overflow-hidden">
+    <div id="sidebarBackdrop" class="fixed inset-0 z-30 bg-black/60 hidden md:hidden"></div>
+    <aside id="sidebar" class="sidebar-transition fixed md:static inset-y-0 left-0 z-40 w-[280px] -translate-x-full md:translate-x-0 flex flex-col border-r border-white/10 bg-[#101218]">
+      <div class="p-4 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-400 to-blue-600 grid place-items-center font-black text-slate-950">AX</div>
+          <div><div class="font-semibold tracking-tight">Axion AI</div><div class="text-xs text-slate-500">Your intelligent workspace</div></div>
+        </div>
+        <button id="closeSidebar" class="md:hidden text-slate-400 hover:text-white text-xl" aria-label="Close sidebar">×</button>
+      </div>
+      <div class="px-3 pb-3">
+        <button id="newChatBtn" class="w-full flex items-center justify-center gap-2 rounded-xl bg-white text-slate-950 py-3 font-semibold hover:bg-slate-200 transition">
+          <span class="text-lg">＋</span> New chat
+        </button>
+      </div>
+      <div class="px-4 pt-3 pb-2 text-[11px] font-semibold uppercase tracking-[.16em] text-slate-500">Recent chats</div>
+      <div id="historyList" class="flex-1 overflow-y-auto px-2 pb-3 space-y-1"></div>
+      <div class="p-3 border-t border-white/10 space-y-1">
+        <button id="settingsBtn" class="w-full text-left flex items-center gap-3 rounded-xl px-3 py-3 text-sm text-slate-300 hover:bg-white/5"><span>⚙</span> Settings & API</button>
+        <div class="px-3 py-2 text-[11px] text-slate-600">Chats are saved in this browser.</div>
+      </div>
+    </aside>
+
+    <main class="flex-1 min-w-0 flex flex-col">
+      <header class="h-16 shrink-0 border-b border-white/10 flex items-center justify-between px-4 md:px-6">
+        <div class="flex items-center gap-3 min-w-0">
+          <button id="openSidebar" class="md:hidden text-xl text-slate-300" aria-label="Open sidebar">☰</button>
+          <div class="font-semibold truncate">Axion AI <span class="text-slate-500 font-normal">/ Chat</span></div>
+        </div>
+        <button id="headerSettings" class="rounded-lg border border-white/10 px-3 py-2 text-sm text-slate-300 hover:bg-white/5">Settings</button>
+      </header>
+
+      <section id="chatScroll" class="flex-1 overflow-y-auto">
+        <div id="welcome" class="min-h-full flex flex-col items-center justify-center px-5 py-12 text-center">
+          <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-cyan-400 to-blue-600 grid place-items-center text-xl font-black text-slate-950 shadow-lg shadow-cyan-950/40">AX</div>
+          <h1 class="mt-6 text-3xl md:text-4xl font-semibold tracking-tight">What can I help you with?</h1>
+          <p class="mt-3 text-slate-400 max-w-md text-sm md:text-base">Ask a question, explore an idea, or work through a problem.</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-8 w-full max-w-2xl text-left">
+            <button class="suggestion rounded-2xl border border-white/10 bg-white/[.03] hover:bg-white/[.07] p-4"><div class="font-medium">Explain a concept</div><div class="text-sm text-slate-500 mt-1">Break down a difficult topic simply</div></button>
+            <button class="suggestion rounded-2xl border border-white/10 bg-white/[.03] hover:bg-white/[.07] p-4"><div class="font-medium">Write some code</div><div class="text-sm text-slate-500 mt-1">Help me build or debug a project</div></button>
+            <button class="suggestion rounded-2xl border border-white/10 bg-white/[.03] hover:bg-white/[.07] p-4"><div class="font-medium">Plan something</div><div class="text-sm text-slate-500 mt-1">Turn an idea into clear next steps</div></button>
+            <button class="suggestion rounded-2xl border border-white/10 bg-white/[.03] hover:bg-white/[.07] p-4"><div class="font-medium">Improve my writing</div><div class="text-sm text-slate-500 mt-1">Rewrite, polish, or brainstorm</div></button>
+          </div>
+        </div>
+        <div id="messages" class="hidden max-w-3xl mx-auto px-4 md:px-6 py-8 space-y-7"></div>
+      </section>
+
+      <footer class="shrink-0 px-3 md:px-6 pb-4 pt-2">
+        <div class="max-w-3xl mx-auto">
+          <div class="rounded-2xl border border-white/10 bg-[#171a22] focus-within:border-slate-500 shadow-xl shadow-black/20">
+            <textarea id="promptInput" rows="1" placeholder="Message Axion AI..." class="block w-full resize-none bg-transparent outline-none px-4 pt-4 pb-2 text-[15px] max-h-48 min-h-[52px]" aria-label="Message"></textarea>
+            <div class="flex items-center justify-between px-3 pb-3">
+              <div id="modelLabel" class="text-xs text-slate-500 truncate pr-2">Set your OpenRouter model in Settings</div>
+              <button id="sendBtn" class="w-9 h-9 rounded-xl bg-white text-slate-950 grid place-items-center hover:bg-slate-200 font-bold" aria-label="Send message">↑</button>
+            </div>
+          </div>
+          <p class="text-center text-[10px] text-slate-600 mt-3">AI can make mistakes. Verify important information.</p>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <div id="settingsModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 p-4">
+    <div class="w-full max-w-md rounded-2xl border border-white/10 bg-[#151821] shadow-2xl">
+      <div class="flex items-center justify-between p-5 border-b border-white/10">
+        <div><h2 class="font-semibold text-lg">Settings</h2><p class="text-xs text-slate-500 mt-1">Connect an OpenRouter model</p></div>
+        <button id="closeSettings" class="text-2xl text-slate-400 hover:text-white" aria-label="Close settings">×</button>
+      </div>
+      <form id="settingsForm" class="p-5 space-y-4">
+        <label class="block"><span class="text-sm text-slate-300">OpenRouter API key</span>
+          <input id="apiKeyInput" type="password" autocomplete="off" placeholder="sk-or-v1-..." class="mt-2 w-full rounded-xl border border-white/10 bg-[#0d1016] px-3 py-3 outline-none focus:border-cyan-500 text-sm">
+        </label>
+        <label class="block"><span class="text-sm text-slate-300">Model ID</span>
+          <input id="modelInput" type="text" placeholder="例如: openai/gpt-4o-mini" value="openai/gpt-4o-mini" class="mt-2 w-full rounded-xl border border-white/10 bg-[#0d1016] px-3 py-3 outline-none focus:border-cyan-500 text-sm">
+          <span class="block text-xs text-slate-500 mt-2">Enter an OpenRouter model slug, such as openai/gpt-4o-mini.</span>
+        </label>
+        <div class="rounded-xl bg-amber-400/10 border border-amber-400/20 p-3 text-xs text-amber-200/90 leading-relaxed">
+          Security note: this is a browser-only app. The API key is stored in this browser's LocalStorage and can be seen by anyone with access to this device or browser tools. Do not use a shared/public device or deploy this for other users with a private key.
+        </div>
+        <div class="flex gap-2 pt-1">
+          <button type="button" id="clearKeyBtn" class="rounded-xl border border-white/10 px-4 py-3 text-sm text-slate-300 hover:bg-white/5">Clear key</button>
+          <button type="submit" class="flex-1 rounded-xl bg-cyan-400 text-slate-950 font-semibold py-3 text-sm hover:bg-cyan-300">Save settings</button>
+        </div>
+        <p id="settingsStatus" class="text-xs text-slate-500" role="status"></p>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
